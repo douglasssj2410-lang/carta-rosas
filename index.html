@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💐 Carta Mágica de Rosas 💐</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background" id="background"></div>
+    <div class="stars" id="stars"></div>
+    <div class="fireflies" id="fireflies"></div>
+    <div class="butterflies" id="butterflies"></div>
+
+    <!-- PANTALLA INICIAL CON CARTA Y PIN -->
+    <div class="screen" id="welcomeScreen">
+        <div class="initial-letter-container">
+            <div class="letter-decoration">
+                <div class="flower-corner corner-top-left"></div>
+                <div class="flower-corner corner-top-right"></div>
+                <div class="flower-corner corner-bottom-left"></div>
+                <div class="flower-corner corner-bottom-right"></div>
+            </div>
+            
+            <div class="letter-content">
+                <h1 class="letter-title">✨ Una Carta Especial ✨</h1>
+                <textarea class="letter-input" id="letterInput" placeholder="Escribe tu mensaje aquí..." maxlength="500"></textarea>
+                <div class="letter-decoration-bottom">
+                    <span class="flower">🌸</span>
+                    <span class="flower">🌺</span>
+                    <span class="flower">🌸</span>
+                    <span class="flower">🌺</span>
+                    <span class="flower">🌸</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="pin-container">
+            <p>Ingresa una fecha especial (PIN):</p>
+            <input type="date" id="pinInput" class="pin-input">
+            <button onclick="enterWithPin()" class="pin-button">Haz clic para entrar ✨</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA PRINCIPAL CON ROSAS -->
+    <div class="screen hidden" id="mainScreen">
+        <div class="title-section">
+            <h1 class="main-title" id="mainTitle">🌹 Un Ramo de 100 Rosas 🌹</h1>
+            <p class="subtitle" id="subtitle">Haz clic en las rosas para revelar los mensajes</p>
+        </div>
+
+        <div class="roses-container" id="rosesContainer">
+            <!-- Se generan dinámicamente con JS -->
+        </div>
+
+        <button onclick="goBack()" class="back-button">← Volver</button>
+    </div>
+
+    <!-- MENSAJE ALEATORIO EN CARTA -->
+    <div class="card-overlay hidden" id="cardOverlay" onclick="closeCard()">
+        <div class="card" onclick="event.stopPropagation()">
+            <div class="card-header">
+                <span class="card-close" onclick="closeCard()">✕</span>
+            </div>
+            <div class="card-content" id="cardContent">
+                <!-- Se llena dinámicamente -->
+            </div>
+            <div class="card-footer">
+                <span class="flower-small">🌹</span>
+                <span class="flower-small">🌸</span>
+                <span class="flower-small">🌹</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
