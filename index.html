@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>💐 Carta Mágica de Rosas 💐</title>
+    <title>💌 Para la novia más hermosa de este mundo 💌</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,34 +11,76 @@
     <div class="stars" id="stars"></div>
     <div class="fireflies" id="fireflies"></div>
     <div class="butterflies" id="butterflies"></div>
+    <div class="heart-rain" id="heartRain"></div>
 
-    <!-- PANTALLA INICIAL CON CARTA Y PIN -->
+    <!-- PANTALLA INICIAL CON CARTA RETRO -->
     <div class="screen" id="welcomeScreen">
-        <div class="initial-letter-container">
-            <div class="letter-decoration">
-                <div class="flower-corner corner-top-left"></div>
-                <div class="flower-corner corner-top-right"></div>
-                <div class="flower-corner corner-bottom-left"></div>
-                <div class="flower-corner corner-bottom-right"></div>
+        <div class="retro-letter-container">
+            <!-- Flores alrededor -->
+            <div class="flower-decoration retro-style">
+                <div class="flower flower-tl">🌸</div>
+                <div class="flower flower-tr">🌺</div>
+                <div class="flower flower-bl">🌺</div>
+                <div class="flower flower-br">🌸</div>
+                <div class="flower flower-top-mid">💐</div>
+                <div class="flower flower-bottom-mid">💐</div>
             </div>
             
-            <div class="letter-content">
-                <h1 class="letter-title">✨ Una Carta Especial ✨</h1>
-                <textarea class="letter-input" id="letterInput" placeholder="Escribe tu mensaje aquí..." maxlength="500"></textarea>
-                <div class="letter-decoration-bottom">
-                    <span class="flower">🌸</span>
-                    <span class="flower">🌺</span>
-                    <span class="flower">🌸</span>
-                    <span class="flower">🌺</span>
-                    <span class="flower">🌸</span>
+            <div class="letter-content retro">
+                <h1 class="letter-title retro-title">Para la novia más hermosa de este mundo</h1>
+                
+                <div class="letter-text">
+                    <p class="bible-intro">Dios obra de maneras misteriosas,</p>
+                    <p>Doy gracias a él porque, así como manda a sus ángeles para cuidar nuestro camino, también me permitió hallarte, y al hacerlo hallé el bien y alcancé su favor.</p>
+                    
+                    <div class="love-message">
+                        <p>Esto te lo hago con mucho amor, y cada vez que sientas que no te amo lo suficiente entra, cada vez que estés lejos de mí entra, cada vez que te sientas sola entra, cada vez que olvides lo valiosa que eres para mí entra a ver cómo yo construiría un mundo entero para demostrar mi profundo amor.</p>
+                        
+                        <p class="signature">Lizzy te amaré hoy y siempre como desde el primer "te amo", mi amor siempre te acompañará...</p>
+                    </div>
                 </div>
+
+                <button onclick="goToPassword()" class="enter-button">Haz clic aquí 💌</button>
             </div>
         </div>
+    </div>
 
-        <div class="pin-container">
-            <p>Ingresa una fecha especial (PIN):</p>
-            <input type="date" id="pinInput" class="pin-input">
-            <button onclick="enterWithPin()" class="pin-button">Haz clic para entrar ✨</button>
+    <!-- PANTALLA DE CONTRASEÑA CON VERSÍCULOS -->
+    <div class="screen hidden" id="passwordScreen">
+        <div class="password-container">
+            <div class="verses-background">
+                <!-- Versículos en estilo antiguo -->
+                <div class="verse-item">
+                    <span class="verse-number">Proverbios</span>
+                    <span class="verse-text">3:5-6</span>
+                </div>
+                <div class="verse-item">
+                    <span class="verse-number">1 Juan</span>
+                    <span class="verse-text">4:7-8</span>
+                </div>
+                <div class="verse-item">
+                    <span class="verse-number">Cantares</span>
+                    <span class="verse-text">2:16</span>
+                </div>
+                <div class="verse-item">
+                    <span class="verse-number">Efesios</span>
+                    <span class="verse-text">5:25</span>
+                </div>
+                <div class="verse-item">
+                    <span class="verse-number">1 Corintios</span>
+                    <span class="verse-text">13:4-5</span>
+                </div>
+            </div>
+
+            <div class="password-card">
+                <h2 class="password-title">🔐 Ingresa la contraseña</h2>
+                <p class="password-hint">💡 Pista: Día del primer beso</p>
+                
+                <input type="password" id="passwordInput" class="password-input" placeholder="DD/MM">
+                <button onclick="validatePassword()" class="password-button">Entrar 💕</button>
+                
+                <p id="passwordError" class="error-message"></p>
+            </div>
         </div>
     </div>
 
@@ -46,7 +88,7 @@
     <div class="screen hidden" id="mainScreen">
         <div class="title-section">
             <h1 class="main-title" id="mainTitle">🌹 Un Ramo de 100 Rosas 🌹</h1>
-            <p class="subtitle" id="subtitle">Haz clic en las rosas para revelar los mensajes</p>
+            <p class="subtitle" id="subtitle">Haz clic en las rosas para revelar los mensajes de amor</p>
         </div>
 
         <div class="roses-container" id="rosesContainer">
@@ -67,7 +109,7 @@
             </div>
             <div class="card-footer">
                 <span class="flower-small">🌹</span>
-                <span class="flower-small">🌸</span>
+                <span class="flower-small">🌺</span>
                 <span class="flower-small">🌹</span>
             </div>
         </div>
