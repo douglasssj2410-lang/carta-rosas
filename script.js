@@ -187,7 +187,7 @@ function updateTimeOfDay() {
     }
 }
 
-// Crear estrellas
+// Crear estrellas y luciérnagas
 function createStarsAndFireflies() {
     const starsContainer = document.getElementById('stars');
     starsContainer.innerHTML = '';
@@ -197,7 +197,7 @@ function createStarsAndFireflies() {
         const star = document.createElement('div');
         star.className = 'star';
         star.style.left = Math.random() * 100 + '%';
-        star.style.top = Math.random() * 60 + '%'; // Evitar que tapen todo
+        star.style.top = Math.random() * 60 + '%';
         star.style.animationDelay = Math.random() * 3 + 's';
         starsContainer.appendChild(star);
     }
@@ -235,27 +235,95 @@ function createButterflies() {
     });
 }
 
-// Validar PIN y entrar
-function enterWithPin() {
-    const pinInput = document.getElementById('pinInput');
-    const letterInput = document.getElementById('letterInput');
+// Ir a pantalla de contraseña con destello de flores
+function goToPassword() {
+    // Crear destello de flores
+    createFlowerBurst();
     
-    if (!pinInput.value) {
-        alert('Por favor selecciona una fecha especial ✨');
-        return;
+    // Esperar a que termine la animación
+    setTimeout(() => {
+        document.getElementById('welcomeScreen').classList.add('hidden');
+        document.getElementById('passwordScreen').classList.remove('hidden');
+    }, 600);
+}
+
+// Crear destello de flores para transición
+function createFlowerBurst() {
+    const heartRain = document.getElementById('heartRain');
+    const flowers = ['🌸', '🌺', '🌹', '💐', '🌼'];
+    
+    for (let i = 0; i < 30; i++) {
+        const flower = document.createElement('div');
+        flower.className = 'burst-flower';
+        flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+        
+        // Posición aleatoria
+        const startX = Math.random() * window.innerWidth;
+        const startY = Math.random() * window.innerHeight;
+        flower.style.left = startX + 'px';
+        flower.style.top = startY + 'px';
+        
+        // Cálculo de dirección de explosión
+        const angle = (Math.PI * 2 * i) / 30;
+        const distance = 200 + Math.random() * 200;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        
+        flower.style.setProperty('--tx', tx + 'px');
+        flower.style.setProperty('--ty', ty + 'px');
+        
+        heartRain.appendChild(flower);
+        
+        // Remover después de la animación
+        setTimeout(() => flower.remove(), 1000);
     }
+}
+
+// Validar contraseña (01/04)
+function validatePassword() {
+    const passwordInput = document.getElementById('passwordInput');
+    const errorMessage = document.getElementById('passwordError');
+    const correctPassword = '0104'; // 01/04 sin diagonal
+    const inputValue = passwordInput.value.replace('/', '');
     
-    // Guardar el mensaje en localStorage
-    if (letterInput.value.trim()) {
-        localStorage.setItem('userLetter', letterInput.value);
+    if (inputValue === correctPassword) {
+        errorMessage.textContent = '';
+        
+        // Lluvia de corazones
+        createHeartRain();
+        
+        // Pasar a pantalla principal después de la lluvia
+        setTimeout(() => {
+            document.getElementById('passwordScreen').classList.add('hidden');
+            document.getElementById('mainScreen').classList.remove('hidden');
+            generateRoses();
+        }, 2000);
+    } else {
+        errorMessage.textContent = '❌ Contraseña incorrecta. Intenta de nuevo.';
+        passwordInput.value = '';
+        passwordInput.focus();
     }
+}
+
+// Crear lluvia de corazones
+function createHeartRain() {
+    const heartRain = document.getElementById('heartRain');
+    heartRain.innerHTML = '';
     
-    // Cambiar a pantalla principal
-    document.getElementById('welcomeScreen').classList.add('hidden');
-    document.getElementById('mainScreen').classList.remove('hidden');
-    
-    // Generar las 100 rosas
-    generateRoses();
+    for (let i = 0; i < 50; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = '❤️';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = -50 + 'px';
+        heart.style.animationDelay = Math.random() * 0.5 + 's';
+        heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+        
+        heartRain.appendChild(heart);
+        
+        // Remover después de la animación
+        setTimeout(() => heart.remove(), 10000);
+    }
 }
 
 // Generar las 100 rosas
@@ -330,19 +398,31 @@ function closeCard() {
 // Volver a pantalla inicial
 function goBack() {
     document.getElementById('mainScreen').classList.add('hidden');
+    document.getElementById('passwordScreen').classList.add('hidden');
     document.getElementById('welcomeScreen').classList.remove('hidden');
     
     // Resetear
     currentRosesInteracted.clear();
-    document.getElementById('letterInput').value = '';
-    document.getElementById('pinInput').value = '';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('passwordError').textContent = '';
     closeCard();
 }
 
-// Cerrar tarjeta al clickear fuera (ya está en HTML)
-// Escapar con tecla ESC
+// Cerrar tarjeta con ESC
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         closeCard();
+    }
+});
+
+// Enter en el input de contraseña
+document.addEventListener('DOMContentLoaded', () => {
+    const passwordInput = document.getElementById('passwordInput');
+    if (passwordInput) {
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                validatePassword();
+            }
+        });
     }
 });
