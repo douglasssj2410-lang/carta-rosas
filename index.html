@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>💌 Para la novia más hermosa de este mundo 💌</title>
     <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="background" id="background"></div>
@@ -13,34 +14,90 @@
     <div class="butterflies" id="butterflies"></div>
     <div class="heart-rain" id="heartRain"></div>
 
-    <!-- PANTALLA INICIAL CON CARTA RETRO -->
+    <!-- PANTALLA INICIAL CON CARTA RETRO ANTIGUA -->
     <div class="screen" id="welcomeScreen">
-        <div class="retro-letter-container">
-            <!-- Flores alrededor -->
-            <div class="flower-decoration retro-style">
-                <div class="flower flower-tl">🌸</div>
-                <div class="flower flower-tr">🌺</div>
-                <div class="flower flower-bl">🌺</div>
-                <div class="flower flower-br">🌸</div>
-                <div class="flower flower-top-mid">💐</div>
-                <div class="flower flower-bottom-mid">💐</div>
+        <div class="retro-letter-container vintage-paper">
+            <!-- Marco decorativo de flores -->
+            <div class="flower-frame">
+                <!-- Esquinas -->
+                <div class="flower-corner-item tl">🌹</div>
+                <div class="flower-corner-item tr">🌺</div>
+                <div class="flower-corner-item bl">🌷</div>
+                <div class="flower-corner-item br">🌻</div>
+
+                <!-- Bordes laterales -->
+                <div class="flower-border-top">
+                    <span>🌸</span>
+                    <span>🌷</span>
+                    <span>🌹</span>
+                    <span>🌺</span>
+                    <span>🌼</span>
+                    <span>💐</span>
+                    <span>🌷</span>
+                    <span>🌸</span>
+                </div>
+
+                <div class="flower-border-bottom">
+                    <span>🌸</span>
+                    <span>🌷</span>
+                    <span>🌹</span>
+                    <span>🌺</span>
+                    <span>🌼</span>
+                    <span>💐</span>
+                    <span>🌷</span>
+                    <span>🌸</span>
+                </div>
+
+                <div class="flower-border-left">
+                    <span>🌷</span>
+                    <span>🌹</span>
+                    <span>🌺</span>
+                    <span>🌼</span>
+                    <span>🌸</span>
+                </div>
+
+                <div class="flower-border-right">
+                    <span>🌷</span>
+                    <span>🌹</span>
+                    <span>🌺</span>
+                    <span>🌼</span>
+                    <span>🌸</span>
+                </div>
             </div>
             
-            <div class="letter-content retro">
-                <h1 class="letter-title retro-title">Para la novia más hermosa de este mundo</h1>
+            <div class="letter-content vintage">
+                <!-- Encabezado decorativo -->
+                <div class="letter-header">
+                    <div class="decorative-line">✦ ✦ ✦</div>
+                </div>
+
+                <h1 class="letter-title vintage-title">Para la novia más hermosa de este mundo</h1>
                 
-                <div class="letter-text">
-                    <p class="bible-intro">Dios obra de maneras misteriosas,</p>
-                    <p>Doy gracias a él porque, así como manda a sus ángeles para cuidar nuestro camino, también me permitió hallarte, y al hacerlo hallé el bien y alcancé su favor.</p>
-                    
-                    <div class="love-message">
-                        <p>Esto te lo hago con mucho amor, y cada vez que sientas que no te amo lo suficiente entra, cada vez que estés lejos de mí entra, cada vez que te sientas sola entra, cada vez que olvides lo valiosa que eres para mí entra a ver cómo yo construiría un mundo entero para demostrar mi profundo amor.</p>
+                <div class="letter-text vintage-text">
+                    <p class="paragraph-intro">
+                        <span class="dropcap">D</span>ios obra de maneras misteriosas, doy gracias a él porque, así como manda a sus ángeles para cuidar nuestro camino, también me permitió hallarte, y al hacerlo hallé el bien y alcancé su favor.
+                    </p>
+
+                    <div class="love-message vintage-message">
+                        <p class="message-paragraph">
+                            Esto te lo hago con mucho amor, y cada vez que sientas que no te amo lo suficiente entra, cada vez que estés lejos de mí entra, cada vez que te sientas sola entra, cada vez que olvides lo valiosa que eres para mí entra a ver cómo yo construiría un mundo entero para demostrar mi profundo amor.
+                        </p>
                         
-                        <p class="signature">Lizzy te amaré hoy y siempre como desde el primer "te amo", mi amor siempre te acompañará...</p>
+                        <p class="signature-text">
+                            Lizzy te amaré hoy y siempre como desde el primer <em>"te amo"</em>, mi amor siempre te acompañará...
+                        </p>
+                    </div>
+
+                    <div class="signature-box">
+                        <p class="with-love">Con todo mi amor,</p>
+                        <p class="signature-name">Tu amor eterno</p>
                     </div>
                 </div>
 
-                <button onclick="goToPassword()" class="enter-button">Haz clic aquí 💌</button>
+                <!-- Línea decorativa final -->
+                <div class="decorative-line-bottom">✦ ✦ ✦</div>
+
+                <button onclick="goToPassword()" class="enter-button vintage-button">Haz clic aquí 💌</button>
             </div>
         </div>
     </div>
