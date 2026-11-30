@@ -1,428 +1,250 @@
-// Array de 150 mensajes románticos y especiales
-const mensajes = [
-    "Eres la razón por la que sonrío cada día ❤️",
-    "Tu amor es lo más bonito que me ha pasado 💕",
-    "Con cada rosa pienso en ti",
-    "Te quiero más cada día que pasa",
-    "Eres mi mayor bendición",
-    "Tu sonrisa ilumina mi mundo 🌟",
-    "Gracias por ser tú",
-    "Contigo todo es posible",
-    "Eres mi persona favorita",
-    "Te amaré eternamente",
-    "Cada momento contigo es especial",
-    "Eres la mejor decisión que tomé",
-    "Mi corazón es tuyo",
-    "Eres mi hogar",
-    "Te necesito en mi vida",
-    "Contigo quiero envejecer",
-    "Eres mi sueño hecho realidad",
-    "Te quiero con todo mi ser",
-    "Eres mi inspiración",
-    "Cada día a tu lado es un regalo",
-    "Tu amor me hace mejor persona",
-    "Eres mi razón de vivir",
-    "Contigo es donde quiero estar",
-    "Te amo más que a nada en el mundo",
-    "Eres lo más hermoso que veo",
-    "Mi vida es mejor contigo",
-    "Te quiero con locura",
-    "Eres mi luz en la oscuridad",
-    "Contigo mi corazón está en paz",
-    "Eres todo lo que pedí",
-    "Tu amor es mi fuerza",
-    "Eres mi eternidad",
-    "Te amo sin condiciones",
-    "Contigo quiero todos mis días",
-    "Eres mi ángel guardián",
-    "Mi amor por ti es infinito",
-    "Eres la mejor versión de felicidad",
-    "Te quiero más de lo que puedo expresar",
-    "Contigo todo tiene sentido",
-    "Eres mi persona predilecta",
-    "Te amo desde el alma",
-    "Cada latido de mi corazón es para ti",
-    "Eres mi fortaleza",
-    "Contigo descubrí el amor verdadero",
-    "Eres mi prioridad absoluta",
-    "Te quiero cada segundo de cada día",
-    "Mi mundo es mejor contigo",
-    "Eres mi sonrisa más bonita",
-    "Te amaré por siempre",
-    "Eres mi paz interior",
-    "Contigo siento que puedo volar",
-    "Eres la razón de mi felicidad",
-    "Te amo con todo mi corazón",
-    "Eres mi vida",
-    "Contigo soy completo",
-    "Eres mi amor eterno",
-    "Te quiero infinitamente",
-    "Mi corazón te pertenece",
-    "Eres todo para mí",
-    "Contigo es donde me siento seguro",
-    "Eres mi verdadero amor",
-    "Te amo sin medida",
-    "Eres la razón de mis sueños",
-    "Contigo la vida es más bella",
-    "Eres mi destino",
-    "Te quiero con todo lo que tengo",
-    "Mi alma te ama",
-    "Eres mi único amor",
-    "Contigo nace mi esperanza",
-    "Eres mi ilusión hecha realidad",
-    "Te amo por siempre jamás",
-    "Eres mi razón de existir",
-    "Contigo encontré el paraíso",
-    "Eres mi amor verdadero",
-    "Te quiero con pasión",
-    "Mi vida sin ti no tiene color",
-    "Eres mi inspiración diaria",
-    "Contigo mi corazón canta",
-    "Eres la razón de mi sonrisa",
-    "Te amo profundamente",
-    "Eres mi oasis en el desierto",
-    "Contigo siento magia",
-    "Eres mi amor del destino",
-    "Te quiero más que a mi vida",
-    "Mi corazón late por ti",
-    "Eres mi sueño hermoso",
-    "Contigo descubrí la felicidad",
-    "Eres mi estrella fugaz",
-    "Te amo sin límites",
-    "Eres lo que mi alma buscaba",
-    "Contigo el mundo es color de rosa",
-    "Eres mi amor infinito",
-    "Te quiero cada momento",
-    "Mi vida es tu vida",
-    "Eres mi corazón que late",
-    "Contigo es mi lugar favorito",
-    "Eres mi razón para sonreír",
-    "Te amo eternamente",
-    "Eres la mejor parte de mí",
-    "Contigo mi corazón explota de amor",
-    "Eres mi persona especial",
-    "Te quiero sin fin",
-    "Mi alma te ama profundamente",
-    "Eres mi ángel del cielo",
-    "Contigo es donde quiero morir",
-    "Eres mi amanecer",
-    "Te amo con todas mis fuerzas",
-    "Eres mi universo completo",
-    "Contigo brilla el sol más bonito",
-    "Eres mi ser amado",
-    "Te quiero hasta el infinito",
-    "Mi corazón es tuyo para siempre",
-    "Eres mi tesoro más valioso",
-    "Contigo el tiempo se detiene",
-    "Eres mi alma gemela",
-    "Te amo con cada fibra de mi cuerpo",
-    "Eres mi felicidad absoluta",
-    "Contigo descubrí mi propósito",
-    "Eres la mejor sorpresa de mi vida",
-    "Te quiero con todo lo que soy",
-    "Mi vida gira alrededor de ti",
-    "Eres mi príncipe/princesa de cuento de hadas",
-    "Contigo tengo fe en el amor",
-    "Eres mi eternidad",
-    "Te amo con locura y pasión",
-    "Eres mi rayo de esperanza",
-    "Contigo todo es posible",
-    "Eres mi amor incondicional",
-    "Te quiero sin arrepentimientos",
-    "Mi corazón solo late por ti",
-    "Eres mi dicha",
-    "Contigo la magia existe",
-    "Eres mi amor verdadero y eterno",
-    "Te amo más de lo que jamás amaré a alguien",
-    "Eres la respuesta a todas mis plegarias",
-    "Contigo encontré mi hogar",
-    "Eres mi amor de película",
-    "Te quiero con todo mi ser",
-    "Mi existencia tiene sentido contigo",
-    "Eres mi razón de despertar cada mañana",
-    "Contigo el amor es una realidad hermosa",
-    "Eres mi amor eterno e infinito",
-    "Te amo y siempre te amaré",
-    "Eres mi victoria más grande",
-    "Contigo soy la persona que quería ser",
-    "Eres mi amor que transforma todo",
-    "Te quiero hoy, mañana y siempre",
-    "Mi corazón es un jardín de rosas contigo",
-    "Eres mi luz eterna",
-    "Contigo todo es hermoso",
-    "Eres mi amor que no termina",
-    "Te amo cada segundo de mi vida"
+// Escena natural día/noche, contraseña y ramos para momentos especiales.
+const bouquetMoments = [
+    { title: 'Cuando te sientas triste', icon: '💐', message: 'Si hoy pesa un poquito el corazón, recuerda que no tienes que poder con todo a la vez. Estoy contigo, te amo y aquí siempre tendrás un lugar seguro para descansar.' },
+    { title: 'Cuando te sientas enojada', icon: '🌹', message: 'Respira, mi amor. Está bien sentir enojo y tomarte tu tiempo. No tienes que resolverlo todo ahora; cuando quieras, aquí estaré para escucharte con cariño.' },
+    { title: 'Cuando no sientas mi amor', icon: '💐', message: 'Aunque a veces no encuentre las palabras perfectas, mi amor por ti sigue aquí, firme y sincero. Vuelve a esta carta y recuerda cuánto significas para mí.' },
+    { title: 'Cuando te sientas sola', icon: '🌷', message: 'Incluso en los días silenciosos, no estás sola. Te llevo conmigo en mis pensamientos y mi corazón siempre encuentra el camino de regreso a ti.' },
+    { title: 'Cuando estemos lejos', icon: '💐', message: 'La distancia podrá separar nuestras manos por un rato, pero nunca cambia lo que siento por ti. Cada día lejos es un día menos para volver a abrazarte.' },
+    { title: 'Cuando estés feliz', icon: '🌹', message: 'Guarda este momento bonito en tu corazón. Tu alegría también ilumina el mío; deseo que la vida te regale muchísimas razones más para sonreír.' },
+    { title: 'Cuando extrañes a Dios', icon: '🌷', message: 'Dios está cerca aun cuando no logres sentirlo. Puedes hablar con Él con tus propias palabras; que su amor te dé calma, compañía y esperanza.' },
+    { title: 'Cuando tus miedos te consuman', icon: '💐', message: 'No tienes que enfrentar todos tus miedos de una vez. Da un paso pequeño, respira y recuerda que eres más fuerte de lo que este momento te hace creer. Te acompaño.' }
 ];
 
-// Variables globales
-let currentRosesInteracted = new Set();
-let cardTimeout;
-let sunriseHour = 6;
-let sunsetHour = 18;
+let nightSceneBuilt = false;
+let daySceneBuilt = false;
 
-// Inicializar
-window.addEventListener('load', () => {
-    updateTimeOfDay();
-    createStarsAndFireflies();
-    createButterflies();
-    setInterval(updateTimeOfDay, 60000); // Actualizar cada minuto
-});
+function installEnhancementStyles() {
+    if (document.querySelector('link[data-romantic-enhancements]')) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'enhancements.css';
+    link.dataset.romanticEnhancements = 'true';
+    document.head.appendChild(link);
+}
 
-// Actualizar estado de día/noche
-function updateTimeOfDay() {
-    const now = new Date();
-    const hour = now.getHours();
-    
-    if (hour >= sunriseHour && hour < sunsetHour) {
-        document.body.classList.remove('night');
-        document.body.classList.add('day');
-        document.getElementById('stars').innerHTML = '';
-        document.getElementById('fireflies').innerHTML = '';
-        createButterflies();
-    } else {
-        document.body.classList.remove('day');
-        document.body.classList.add('night');
-        createStarsAndFireflies();
-        document.getElementById('butterflies').innerHTML = '';
+function installLandscape() {
+    if (!document.getElementById('tulipField')) {
+        const field = document.createElement('div');
+        field.id = 'tulipField';
+        field.className = 'tulip-field';
+        field.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < 38; i++) {
+            const flower = document.createElement('span');
+            flower.className = 'field-tulip';
+            flower.textContent = ['🌷', '🌷', '🌷', '🌸'][i % 4];
+            flower.style.left = `${(i * 2.71 + Math.random() * 2) % 100}%`;
+            flower.style.setProperty('--flower-size', `${18 + Math.random() * 22}px`);
+            flower.style.setProperty('--flower-delay', `${Math.random() * 5}s`);
+            field.appendChild(flower);
+        }
+        document.body.appendChild(field);
+    }
+    if (!document.getElementById('moon')) {
+        const moon = document.createElement('div');
+        moon.id = 'moon';
+        moon.className = 'moon';
+        moon.setAttribute('aria-label', 'Luna');
+        moon.setAttribute('role', 'img');
+        document.body.appendChild(moon);
     }
 }
 
-// Crear estrellas y luciérnagas
+function updateTimeOfDay() {
+    const hour = new Date().getHours();
+    const isDay = hour >= 6 && hour < 18;
+    document.body.classList.toggle('day', isDay);
+    document.body.classList.toggle('night', !isDay);
+
+    const stars = document.getElementById('stars');
+    const fireflies = document.getElementById('fireflies');
+    const butterflies = document.getElementById('butterflies');
+    if (isDay) {
+        stars?.replaceChildren();
+        fireflies?.replaceChildren();
+        if (butterflies && !daySceneBuilt) createButterflies();
+        daySceneBuilt = true;
+        nightSceneBuilt = false;
+    } else {
+        butterflies?.replaceChildren();
+        if (!nightSceneBuilt) createStarsAndFireflies();
+        nightSceneBuilt = true;
+        daySceneBuilt = false;
+    }
+}
+
 function createStarsAndFireflies() {
     const starsContainer = document.getElementById('stars');
-    starsContainer.innerHTML = '';
-    
-    // Estrellas
-    for (let i = 0; i < 100; i++) {
-        const star = document.createElement('div');
+    const fireflyContainer = document.getElementById('fireflies');
+    if (!starsContainer || !fireflyContainer) return;
+    starsContainer.replaceChildren();
+    fireflyContainer.replaceChildren();
+
+    for (let i = 0; i < 150; i++) {
+        const star = document.createElement('span');
         star.className = 'star';
-        star.style.left = Math.random() * 100 + '%';
-        star.style.top = Math.random() * 60 + '%';
-        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 78}%`;
+        star.style.setProperty('--twinkle-delay', `${Math.random() * 4}s`);
+        star.style.setProperty('--star-size', `${1 + Math.random() * 2.5}px`);
         starsContainer.appendChild(star);
     }
-    
-    // Luciérnagas
-    const fireflyContainer = document.getElementById('fireflies');
-    fireflyContainer.innerHTML = '';
-    
-    for (let i = 0; i < 15; i++) {
-        const firefly = document.createElement('div');
-        firefly.className = 'firefly';
-        firefly.style.left = Math.random() * 100 + '%';
-        firefly.style.top = Math.random() * 100 + '%';
-        firefly.style.animationDuration = (15 + Math.random() * 15) + 's';
-        firefly.style.animationDelay = Math.random() * 5 + 's';
-        fireflyContainer.appendChild(firefly);
+
+    for (let i = 0; i < 42; i++) {
+        const light = document.createElement('span');
+        light.className = 'firefly';
+        light.style.left = `${Math.random() * 100}%`;
+        light.style.top = `${35 + Math.random() * 60}%`;
+        light.style.setProperty('--drift-x', `${-35 + Math.random() * 70}px`);
+        light.style.setProperty('--drift-y', `${-40 + Math.random() * 50}px`);
+        light.style.setProperty('--fly-duration', `${5 + Math.random() * 8}s`);
+        light.style.setProperty('--fly-delay', `${Math.random() * 8}s`);
+        fireflyContainer.appendChild(light);
     }
 }
 
-// Crear mariposas
 function createButterflies() {
-    const butterfliesContainer = document.getElementById('butterflies');
-    butterfliesContainer.innerHTML = '';
-    
-    const butterfliesEmojis = ['🦋', '🦋', '🦋', '🦋', '🦋'];
-    
-    butterfliesEmojis.forEach((emoji, index) => {
-        const butterfly = document.createElement('div');
+    const container = document.getElementById('butterflies');
+    if (!container) return;
+    container.replaceChildren();
+    for (let i = 0; i < 5; i++) {
+        const butterfly = document.createElement('span');
         butterfly.className = 'butterfly';
-        butterfly.textContent = emoji;
-        butterfly.style.left = Math.random() * 100 + '%';
-        butterfly.style.top = Math.random() * 100 + '%';
-        butterfly.style.animationDelay = index * 2 + 's';
-        butterfliesContainer.appendChild(butterfly);
+        butterfly.textContent = '🦋';
+        butterfly.style.left = `${Math.random() * 90}%`;
+        butterfly.style.top = `${15 + Math.random() * 65}%`;
+        butterfly.style.animationDelay = `${i * 1.4}s`;
+        container.appendChild(butterfly);
+    }
+}
+
+function goToPassword() {
+    document.getElementById('welcomeScreen')?.classList.add('hidden');
+    document.getElementById('passwordScreen')?.classList.remove('hidden');
+    document.getElementById('passwordInput')?.focus();
+}
+
+function validatePassword() {
+    const input = document.getElementById('passwordInput');
+    const error = document.getElementById('passwordError');
+    if (!input || !error) return;
+
+    if (input.value.trim() !== '0104') {
+        error.textContent = '❌ Contraseña incorrecta. Intenta de nuevo.';
+        input.value = '';
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+        return;
+    }
+
+    error.textContent = '';
+    input.removeAttribute('aria-invalid');
+    input.disabled = true;
+    createHeartRain();
+    setTimeout(() => {
+        document.getElementById('passwordScreen')?.classList.add('hidden');
+        document.getElementById('bouquetIntro')?.classList.remove('hidden');
+        input.disabled = false;
+    }, 900);
+}
+
+function createBouquetIntro() {
+    if (document.getElementById('bouquetIntro')) return;
+    const intro = document.createElement('section');
+    intro.id = 'bouquetIntro';
+    intro.className = 'screen hidden';
+    intro.setAttribute('aria-labelledby', 'bouquetIntroTitle');
+    intro.innerHTML = `
+      <div class="bouquet-intro-card">
+        <div class="intro-flower" aria-hidden="true">💐</div>
+        <p class="intro-kicker">Hecho con todo mi amor</p>
+        <h2 id="bouquetIntroTitle">Un ramo para cada momento</h2>
+        <blockquote class="intro-poem">Y los poemas que te dedicaré toda la vida, porque tú eres mi vida.</blockquote>
+        <p class="intro-copy">A continuación te daré una serie de ramos para diferentes momentos del día. Elige el que necesites y recuerda que mi amor te acompaña siempre.</p>
+        <button class="bouquet-continue" type="button" onclick="goToBouquets()">Ver mis ramos <span aria-hidden="true">♡</span></button>
+      </div>`;
+    document.body.insertBefore(intro, document.getElementById('mainScreen'));
+}
+
+function goToBouquets() {
+    document.getElementById('bouquetIntro')?.classList.add('hidden');
+    document.getElementById('mainScreen')?.classList.remove('hidden');
+    const title = document.getElementById('mainTitle');
+    const subtitle = document.getElementById('subtitle');
+    if (title) title.textContent = 'Ramos para cada momento';
+    if (subtitle) subtitle.textContent = 'Elige el ramo que tu corazón necesita hoy';
+    generateRoses();
+}
+
+function generateRoses() {
+    const container = document.getElementById('rosesContainer');
+    if (!container) return;
+    container.classList.add('bouquet-grid');
+    container.replaceChildren();
+
+    bouquetMoments.forEach((moment, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'bouquet-option';
+        button.setAttribute('aria-label', moment.title);
+        button.innerHTML = `<span class="bouquet-art" aria-hidden="true"><span class="bouquet-leaf">🌿</span><span class="bouquet-flowers">${moment.icon}🌹</span><span class="bouquet-ribbon">♥</span></span><span class="bouquet-label"></span>`;
+        button.querySelector('.bouquet-label').textContent = moment.title;
+        button.addEventListener('click', () => showBouquetCard(moment));
+        button.style.animationDelay = `${index * 70}ms`;
+        container.appendChild(button);
     });
 }
 
-// Ir a pantalla de contraseña con destello de flores
-function goToPassword() {
-    // Crear destello de flores
-    createFlowerBurst();
-    
-    // Esperar a que termine la animación
-    setTimeout(() => {
-        document.getElementById('welcomeScreen').classList.add('hidden');
-        document.getElementById('passwordScreen').classList.remove('hidden');
-    }, 600);
+function showBouquetCard(moment) {
+    const overlay = document.getElementById('cardOverlay');
+    const content = document.getElementById('cardContent');
+    if (!overlay || !content) return;
+    content.replaceChildren();
+
+    const heading = document.createElement('h2');
+    heading.className = 'bouquet-message-title';
+    heading.textContent = moment.title;
+    const paragraph = document.createElement('p');
+    paragraph.textContent = moment.message;
+    content.append(heading, paragraph);
+    overlay.classList.remove('hidden');
 }
 
-// Crear destello de flores para transición
-function createFlowerBurst() {
-    const heartRain = document.getElementById('heartRain');
-    const flowers = ['🌸', '🌺', '🌹', '💐', '🌼'];
-    
-    for (let i = 0; i < 30; i++) {
-        const flower = document.createElement('div');
-        flower.className = 'burst-flower';
-        flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-        
-        // Posición aleatoria
-        const startX = Math.random() * window.innerWidth;
-        const startY = Math.random() * window.innerHeight;
-        flower.style.left = startX + 'px';
-        flower.style.top = startY + 'px';
-        
-        // Cálculo de dirección de explosión
-        const angle = (Math.PI * 2 * i) / 30;
-        const distance = 200 + Math.random() * 200;
-        const tx = Math.cos(angle) * distance;
-        const ty = Math.sin(angle) * distance;
-        
-        flower.style.setProperty('--tx', tx + 'px');
-        flower.style.setProperty('--ty', ty + 'px');
-        
-        heartRain.appendChild(flower);
-        
-        // Remover después de la animación
-        setTimeout(() => flower.remove(), 1000);
-    }
-}
-
-// Validar contraseña (01/04)
-function validatePassword() {
-    const passwordInput = document.getElementById('passwordInput');
-    const errorMessage = document.getElementById('passwordError');
-    const correctPassword = '0104'; // 01/04 sin diagonal
-    const inputValue = passwordInput.value.replace('/', '');
-    
-    if (inputValue === correctPassword) {
-        errorMessage.textContent = '';
-        
-        // Lluvia de corazones
-        createHeartRain();
-        
-        // Pasar a pantalla principal después de la lluvia
-        setTimeout(() => {
-            document.getElementById('passwordScreen').classList.add('hidden');
-            document.getElementById('mainScreen').classList.remove('hidden');
-            generateRoses();
-        }, 2000);
-    } else {
-        errorMessage.textContent = '❌ Contraseña incorrecta. Intenta de nuevo.';
-        passwordInput.value = '';
-        passwordInput.focus();
-    }
-}
-
-// Crear lluvia de corazones
-function createHeartRain() {
-    const heartRain = document.getElementById('heartRain');
-    heartRain.innerHTML = '';
-    
-    for (let i = 0; i < 50; i++) {
-        const heart = document.createElement('div');
-        heart.className = 'heart';
-        heart.textContent = '❤️';
-        heart.style.left = Math.random() * 100 + '%';
-        heart.style.top = -50 + 'px';
-        heart.style.animationDelay = Math.random() * 0.5 + 's';
-        heart.style.animationDuration = (6 + Math.random() * 4) + 's';
-        
-        heartRain.appendChild(heart);
-        
-        // Remover después de la animación
-        setTimeout(() => heart.remove(), 10000);
-    }
-}
-
-// Generar las 100 rosas
-function generateRoses() {
-    const container = document.getElementById('rosesContainer');
-    container.innerHTML = '';
-    
-    for (let i = 1; i <= 100; i++) {
-        const roseDiv = document.createElement('div');
-        roseDiv.className = 'rose';
-        roseDiv.id = `rose-${i}`;
-        roseDiv.innerHTML = `🌹<span class="rose-number">${i}</span>`;
-        roseDiv.style.cursor = 'pointer';
-        
-        roseDiv.addEventListener('click', () => onRoseClick(i, roseDiv));
-        container.appendChild(roseDiv);
-    }
-}
-
-// Click en rosa
-function onRoseClick(roseNumber, roseElement) {
-    if (currentRosesInteracted.has(roseNumber)) {
-        return; // Ya fue abierta
-    }
-    
-    currentRosesInteracted.add(roseNumber);
-    
-    // Animar florecimiento
-    roseElement.classList.add('bloomed');
-    roseElement.innerHTML = `🌹<span class="rose-number">${roseNumber}</span>`;
-    roseElement.style.cursor = 'not-allowed';
-    roseElement.style.opacity = '0.7';
-    
-    // Mostrar tarjeta con mensaje
-    showCard(getRandomMessage(), roseNumber);
-}
-
-// Obtener mensaje aleatorio
-function getRandomMessage() {
-    return mensajes[Math.floor(Math.random() * mensajes.length)];
-}
-
-// Mostrar tarjeta
-function showCard(message, roseNumber) {
-    const cardOverlay = document.getElementById('cardOverlay');
-    const cardContent = document.getElementById('cardContent');
-    
-    // Limpiar timeout anterior
-    if (cardTimeout) {
-        clearTimeout(cardTimeout);
-    }
-    
-    cardContent.textContent = message;
-    cardOverlay.classList.remove('hidden');
-    
-    // Cerrar automáticamente después de 3 minutos (180000ms)
-    cardTimeout = setTimeout(() => {
-        closeCard();
-    }, 180000);
-}
-
-// Cerrar tarjeta
 function closeCard() {
-    const cardOverlay = document.getElementById('cardOverlay');
-    cardOverlay.classList.add('hidden');
-    
-    if (cardTimeout) {
-        clearTimeout(cardTimeout);
+    document.getElementById('cardOverlay')?.classList.add('hidden');
+}
+
+function createHeartRain() {
+    const container = document.getElementById('heartRain');
+    if (!container) return;
+    container.replaceChildren();
+    for (let i = 0; i < 35; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'heart';
+        heart.textContent = '♡';
+        heart.style.left = `${Math.random() * 100}%`;
+        heart.style.animationDelay = `${Math.random() * 1.2}s`;
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 9000);
     }
 }
 
-// Volver a pantalla inicial
 function goBack() {
-    document.getElementById('mainScreen').classList.add('hidden');
-    document.getElementById('passwordScreen').classList.add('hidden');
-    document.getElementById('welcomeScreen').classList.remove('hidden');
-    
-    // Resetear
-    currentRosesInteracted.clear();
-    document.getElementById('passwordInput').value = '';
-    document.getElementById('passwordError').textContent = '';
     closeCard();
+    document.getElementById('mainScreen')?.classList.add('hidden');
+    document.getElementById('bouquetIntro')?.classList.remove('hidden');
 }
 
-// Cerrar tarjeta con ESC
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        closeCard();
-    }
-});
-
-// Enter en el input de contraseña
 document.addEventListener('DOMContentLoaded', () => {
-    const passwordInput = document.getElementById('passwordInput');
-    if (passwordInput) {
-        passwordInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                validatePassword();
-            }
-        });
-    }
+    installEnhancementStyles();
+    installLandscape();
+    createBouquetIntro();
+    updateTimeOfDay();
+    setInterval(updateTimeOfDay, 60000);
+
+    document.getElementById('passwordInput')?.addEventListener('keydown', event => {
+        if (event.key === 'Enter') validatePassword();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeCard();
+    });
 });
