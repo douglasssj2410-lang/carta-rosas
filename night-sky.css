@@ -1,0 +1,61 @@
+/* Night sky enhancements: prominent full moon and abundant fireflies. */
+body.night .background {
+    background: radial-gradient(ellipse at 70% 22%, #354d70 0%, #233451 38%, #111d32 72%, #09121f 100%) !important;
+}
+body.night .background::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 95%, #36485466 0%, transparent 58%);
+}
+
+.moon {
+    z-index: 6 !important;
+    top: clamp(35px, 7vh, 85px) !important;
+    right: clamp(35px, 10vw, 150px) !important;
+    width: clamp(78px, 10vw, 132px) !important;
+    background:
+        radial-gradient(circle at 30% 35%, #b8b39a 0 3%, transparent 4%),
+        radial-gradient(circle at 68% 58%, #bcb797 0 5%, transparent 6%),
+        radial-gradient(circle at 45% 74%, #c5c09f 0 2.5%, transparent 3.5%),
+        radial-gradient(circle at 34% 30%, #fffef1 0%, #f8edc8 58%, #d7c998 100%) !important;
+    border: 1px solid #fff9db;
+    box-shadow: 0 0 22px 9px #fff3bd73, 0 0 85px 36px #dce5ff3d, inset -9px -8px 18px #94835a48 !important;
+}
+.moon::after { display: none !important; }
+body.night .moon { opacity: 1 !important; visibility: visible !important; }
+
+body.night .firefly {
+    width: 8px !important;
+    height: 8px !important;
+    background: #fff3a4 !important;
+    box-shadow: 0 0 10px 4px #ffe887c9, 0 0 27px 10px #e9d47a66 !important;
+}
+body.night .star { box-shadow: 0 0 8px #dce9ff, 0 0 15px #dce9ff66 !important; }
+
+.hundred-roses-bouquet {
+    display: grid;
+    grid-template-columns: repeat(5, 30px);
+    justify-content: center;
+    gap: 1px 5px;
+    margin: 14px auto 18px;
+    padding: 14px 18px;
+    border: 1px solid #c7a86f;
+    border-radius: 45% 45% 18px 18px;
+    background: radial-gradient(ellipse at 50% 20%, #fff5e3, #eadbc1);
+    box-shadow: inset 0 0 18px #99744520, 0 6px 15px #4c33221e;
+    color: #a53d4b;
+    font-size: 23px;
+    line-height: 1.05;
+}
+.hundred-roses-bouquet span { filter: drop-shadow(0 2px 2px #50372955); }
+.hundred-roses-bouquet small {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+    color: #664b38;
+    font: italic 16px 'Cormorant Garamond', serif;
+}
+
+@media (max-width: 760px) {
+    .moon { top: 28px !important; right: 24px !important; width: 72px !important; }
+}
